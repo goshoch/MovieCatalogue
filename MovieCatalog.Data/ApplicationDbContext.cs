@@ -35,6 +35,10 @@ namespace MovieCatalog.Data
                 .HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.Cascade);
             modelBuilder.Entity<UserReview>().HasOne(x=>x.Movie).WithMany(x=>x.UserReviews)
                 .HasForeignKey(x=>x.MovieId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.ApplyConfiguration(new Configurations.DirectorConfiguration());
+            modelBuilder.ApplyConfiguration(new Configurations.MovieConfiguration());
+            modelBuilder.ApplyConfiguration(new Configurations.UserConfiguration());
+            modelBuilder.ApplyConfiguration(new Configurations.UserReviewConfiguration());
         }
     }
 }

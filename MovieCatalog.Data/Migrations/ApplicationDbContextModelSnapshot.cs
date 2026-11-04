@@ -54,7 +54,7 @@ namespace MovieCatalog.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Directors");
+                    b.ToTable("Directors", (string)null);
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.Movie", b =>
@@ -100,7 +100,7 @@ namespace MovieCatalog.Data.Migrations
 
                     b.HasIndex("DirectorId");
 
-                    b.ToTable("Movies");
+                    b.ToTable("Movies", (string)null);
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.User", b =>
@@ -123,7 +123,7 @@ namespace MovieCatalog.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.UserReview", b =>
@@ -141,7 +141,7 @@ namespace MovieCatalog.Data.Migrations
 
                     b.HasIndex("MovieId");
 
-                    b.ToTable("UserReviews");
+                    b.ToTable("UserReviews", (string)null);
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.Movie", b =>
