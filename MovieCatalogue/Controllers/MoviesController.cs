@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using MovieCatalog.Data.Entities;
 using MovieCatalogue.Core.Interfaces;
 using MovieCatalogue.ViewModels;
@@ -15,9 +16,9 @@ namespace MovieCatalogue.Controllers
             _movieService = movieService;
         }
 
-        public async Task<IActionResult> Index(string search)
+        public async Task<IActionResult> Index(string? search, int? minrating, string? sortorder)
         {
-            var movies = await _movieService.GetAllAsync(search);
+            var movies = await _movieService.GetAllAsync(search,minrating,sortorder);
 
             var movieList = movies.Select(m => new MovieListViewModel
             {
@@ -31,6 +32,8 @@ namespace MovieCatalogue.Controllers
             }).ToList();
 
             ViewBag.Search = search;
+            ViewBag.MinRating = minrating;
+            ViewBag.SortOrder = sortorder;
             return View(movieList);
         }
 

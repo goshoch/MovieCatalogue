@@ -6,7 +6,7 @@ namespace MovieCatalogue.Core.Interfaces
 {
     public interface IMovieService
     {
-        Task<List<Movie>> GetAllAsync(string? search = null);
+        Task<List<Movie>> GetAllAsync(string? search = null, double? minrating = null, string? order = null);
         Task<Movie?> GetByIdAsync(int id);
         Task<Movie?> GetDetailsAsync(int id);
         Task<List<Director>> GetDirectorsAsync();

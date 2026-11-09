@@ -17,20 +17,35 @@ namespace MovieCatalogue.Core.Services
             _context = context;
         }
 
-        public async Task<List<Movie>> GetAllAsync(string? search = null)
+        public async Task<List<Movie>> GetAllAsync(string? search = null,double?  minrating=null,string? order=null)
         {
             var query = _context.Movies.Include(m => m.Director).AsQueryable();
 
             if (!string.IsNullOrEmpty(search))
             {
-                query = query.Where(m =>
-                    m.Title.Contains(search) ||
-                    m.Director.FirstName.Contains(search) ||
-                    m.Director.LastName.Contains(search) ||
-                    m.Genre.Contains(search));
+                query = query.Where(h => h.Title.Contains(search));
+            }
+            if (minrating.HasValue)
+            {
+                query = query.Where(h => h.Rating >= minrating.Value);
+            }
+            switch (order)
+            {
+                case "name":
+                    query = query.OrderBy(h => h.Title);
+                    break;
+                case "rating_asc":
+                    query = query.OrderBy(h => h.Rating);
+                    break;
+                case "rating_desc":
+                    query = query.OrderByDescending(h => h.Rating);
+                    break;
+                default:
+                    query = query.OrderBy(h => h.Title);
+                    break;
             }
 
-            return await query.OrderBy(m => m.Title).ToListAsync();
+            return await query.ToListAsync();
         }
 
         public async Task<Movie?> GetByIdAsync(int id) =>

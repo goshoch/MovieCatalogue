@@ -2,21 +2,26 @@
 
 <h2>Movie Catalogue</h2>
 
-<form asp-action="Index" method="get" class="mb-3">
-    <div class="input-group">
-        <input type="text" 
-               name="search" 
-               class="form-control" 
-               placeholder="Search movies..." 
-               value="@ViewBag.Search" />
-        <button class="btn btn-outline-secondary" type="submit">Search</button>
-        @if (!string.IsNullOrEmpty(ViewBag.Search))
-        {
-            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
-        }
+
+<form asp-controller="Movies" asp-action="Index" method="get">
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search by name..." />
+        </div>
+        <div class="col-md-3">
+            <input type="number" name="minrating" value="@ViewBag.MinRating" min="0" class="form-control" placeholder="Minimum rating..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Sort By</label>
+            <select name="sortOrder" class="form-control">
+                <option value="name" selected="@(ViewBag.SortOrder == "name")">Name A-Z</option>
+                <option value="rating_asc" selected="@(ViewBag.SortOrder == "rating_asc")">Rating Ascending</option>
+                <option value="rating_desc" selected="@(ViewBag.SortOrder == "rating_desc")">Rating Descending</option>
+            </select>
+        </div>
+        <button type="submit">Search</button>
     </div>
 </form>
-
 <p>
     <a asp-action="Create" class="btn btn-primary">Add Movie</a>
 </p>
