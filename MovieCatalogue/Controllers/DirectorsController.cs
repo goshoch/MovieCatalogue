@@ -14,9 +14,9 @@ namespace MovieCatalogue.Controllers
             _directorService = directorService;
         }
 
-        public async Task<IActionResult> Index(string search)
+        public async Task<IActionResult> Index()
         {
-            var directors = await _directorService.GetAllAsync(search);
+            var directors = await _directorService.GetAllDirectorsAsync();
 
             var directorList = directors.Select(d => new DirectorListViewModel
             {
@@ -28,10 +28,29 @@ namespace MovieCatalogue.Controllers
                 MoviesCount = d.Movies?.Count ?? 0
             }).ToList();
 
-            ViewBag.Search = search;
             return View(directorList);
         }
+        [HttpGet]
+        public async Task<IActionResult> GetFilteredDirectors(
+    string? search,
+    string? nationality,
+    string? sortOrder)
+        {
+            var directors = await _directorService.GetAllDirectorsAsync(
+                search, nationality, sortOrder);
 
+            var result = directors.Select(d => new
+            {
+                id = d.Id,
+                firstName = d.FirstName,
+                lastName = d.LastName,
+                nationality = d.Nationality,
+                birthDate = d.BirthDate.ToShortDateString(),
+                moviesCount = d.Movies.Count
+            }).ToList();
+
+            return Json(result);
+        }
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)

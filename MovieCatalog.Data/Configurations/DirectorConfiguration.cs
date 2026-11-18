@@ -18,7 +18,8 @@ namespace MovieCatalog.Data.Configurations
                 Id = 1,
                 FirstName = "Christopher",
                 LastName = "Nolan",
-                Nationality= "British-American",
+                BirthDate= new DateTime(1970, 7, 30),
+                Nationality = "British-American",
                 Biography = "Christopher Edward Nolan is a British-American film director, producer, and screenwriter. He is known for his complex storytelling and practical effects."
             },
             new Director
@@ -26,6 +27,7 @@ namespace MovieCatalog.Data.Configurations
                 Id=2,
                 FirstName = "Francis Ford",
                 LastName = "Coppola",
+                BirthDate=new DateTime(1939, 4, 7),
                 Nationality = "American",
                 Biography = "Francis Ford Coppola is an American film director, producer, and screenwriter. He is best known for directing The Godfather trilogy and Apocalypse Now."
             });

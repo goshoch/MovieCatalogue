@@ -2,25 +2,32 @@
 
 <h2>Directors</h2>
 
-<form asp-action="Index" method="get" class="mb-3">
-    <div class="input-group">
-        <input type="text" 
-               name="search" 
-               class="form-control" 
-               placeholder="Search directors..." 
-               value="@ViewBag.Search" />
-        <button class="btn btn-outline-secondary" type="submit">Search</button>
-        @if (!string.IsNullOrEmpty(ViewBag.Search))
-        {
-            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
-        }
-    </div>
-</form>
-
 <p>
     <a asp-action="Create" class="btn btn-primary">Add Director</a>
 </p>
 
+<div class="row mb-3">
+    <div class="col md-3">
+        <label>Director name</label>
+        <input type="text" id="search" class="form-control" placeholder="Search by name..."/>
+    </div>
+    <div class="col md-3">
+        <label>Nationality</label>
+        <input type="text" id="nationality" class="form-control" placeholder="Search by nationality"/>
+    </div>
+    <div class="col md-3">
+        <label>Sort by</label>
+        <select id="sortOrder" class="form-control">
+            <option value="">Select</option>
+            <option value="name_asc">Name A-Z</option>
+            <option value="name_desc">Name Z-A</option>
+            <option value="movieCount_desc">Movies Count</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="button" id="clearFilters"class="btn btn-secondary">Clear Filters</button>
+    </div>
+</div>
 <table class="table table-bordered">
     <thead>
         <tr>
@@ -32,7 +39,7 @@
             <th>Actions</th>
         </tr>
     </thead>
-    <tbody>
+    <tbody id="directorsTable">
         @foreach (var item in Model)
         {
             <tr>
@@ -54,4 +61,8 @@
 @if (!Model.Any())
 {
     <div class="alert alert-info">No directors found.</div>
+}
+
+@section Scripts {
+    <script src="~/js/DirectorFilter.js" asp-append-version="true"></script>
 }

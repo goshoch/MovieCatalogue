@@ -17,7 +17,7 @@ namespace MovieCatalogue.Core.Services
             _context = context;
         }
 
-        public async Task<List<Director>> GetAllAsync(string? search = null)
+        public async Task<List<Director>> GetAllDirectorsAsync(string? search = null, string? nationality = null, string? sortOrder=null)
         {
             var query = _context.Directors.Include(d => d.Movies).AsQueryable();
 
@@ -25,11 +25,32 @@ namespace MovieCatalogue.Core.Services
             {
                 query = query.Where(d =>
                     d.FirstName.Contains(search) ||
-                    d.LastName.Contains(search) ||
-                    d.Nationality.Contains(search));
+                    d.LastName.Contains(search));
             }
-
-            return await query.OrderBy(d => d.LastName).ThenBy(d => d.FirstName).ToListAsync();
+            if (!string.IsNullOrEmpty(nationality))
+            {
+                query = query.Where(d =>
+                    d.Nationality.Contains(nationality));
+            }
+            if (!string.IsNullOrEmpty(sortOrder))
+            {
+                switch (sortOrder)
+                {
+                    case "name_asc":
+                        query = query.OrderBy(d => d.FirstName).ThenBy(d => d.LastName);
+                        break;
+                    case "name_desc":
+                        query = query.OrderByDescending(d => d.FirstName).ThenByDescending(d => d.LastName);
+                        break;
+                    case "movieCount_desc":
+                        query = query.OrderByDescending(d => d.Movies.Count);
+                        break;
+                    default:
+                        query = query.OrderBy(d => d.FirstName).ThenBy(d => d.LastName);
+                        break;
+                }
+            }
+                return await query.ToListAsync();
         }
 
         public async Task<Director?> GetByIdAsync(int id) =>

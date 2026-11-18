@@ -54,7 +54,27 @@ namespace MovieCatalog.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Directors", (string)null);
+                    b.ToTable("Directors");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Biography = "Christopher Edward Nolan is a British-American film director, producer, and screenwriter. He is known for his complex storytelling and practical effects.",
+                            BirthDate = new DateTime(1970, 7, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Christopher",
+                            LastName = "Nolan",
+                            Nationality = "British-American"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Biography = "Francis Ford Coppola is an American film director, producer, and screenwriter. He is best known for directing The Godfather trilogy and Apocalypse Now.",
+                            BirthDate = new DateTime(1939, 4, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Francis Ford",
+                            LastName = "Coppola",
+                            Nationality = "American"
+                        });
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.Movie", b =>
@@ -100,7 +120,33 @@ namespace MovieCatalog.Data.Migrations
 
                     b.HasIndex("DirectorId");
 
-                    b.ToTable("Movies", (string)null);
+                    b.ToTable("Movies");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Inception is a 2010 science fiction action film written and directed by Christopher Nolan. The film stars Leonardo DiCaprio as a professional thief who steals information by infiltrating the subconscious of his targets.",
+                            DirectorId = 1,
+                            Duration = 148,
+                            Genre = "Science Fiction",
+                            Language = "English",
+                            Rating = 8.8000000000000007,
+                            ReleaseYear = 2010,
+                            Title = "Inception"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "The Godfather is a 1972 American crime film directed by Francis Ford Coppola. It is based on the novel of the same name by Mario Puzo and follows the powerful Italian-American crime family of Don Vito Corleone.",
+                            DirectorId = 2,
+                            Duration = 175,
+                            Genre = "Crime",
+                            Language = "English",
+                            Rating = 9.1999999999999993,
+                            ReleaseYear = 1972,
+                            Title = "The Godfather"
+                        });
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.User", b =>
@@ -123,7 +169,21 @@ namespace MovieCatalog.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            FirstName = "John",
+                            LastName = "Doe"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            FirstName = "Jane",
+                            LastName = "Doe"
+                        });
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.UserReview", b =>
@@ -141,7 +201,21 @@ namespace MovieCatalog.Data.Migrations
 
                     b.HasIndex("MovieId");
 
-                    b.ToTable("UserReviews", (string)null);
+                    b.ToTable("UserReviews");
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = 1,
+                            MovieId = 1,
+                            Rating = 9.0
+                        },
+                        new
+                        {
+                            UserId = 2,
+                            MovieId = 2,
+                            Rating = 10.0
+                        });
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.Movie", b =>
