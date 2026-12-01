@@ -1,11 +1,11 @@
 [
   {
-    "UserId": 1,
+    "viewerId": 1,
     "MovieId": 1,
     "Rating": 10
   },
   {
-    "UserId": 2,
+    "viewerId": 2,
     "MovieId": 5,
     "Rating" : 10
   }

@@ -5,20 +5,20 @@ using MovieCatalogue.ViewModels;
 
 namespace MovieCatalogue.Controllers
 {
-    public class UsersController : Controller
+    public class ViewersController : Controller
     {
-        private readonly IUserService _userService;
+        private readonly IViewerservice _Viewerservice;
 
-        public UsersController(IUserService userService)
+        public ViewersController(IViewerservice Viewerservice)
         {
-            _userService = userService;
+            _Viewerservice = Viewerservice;
         }
 
         public async Task<IActionResult> Index(string search)
         {
-            var users = await _userService.GetAllAsync(search);
+            var Viewers = await _Viewerservice.GetAllAsync(search);
 
-            var userList = users.Select(u => new UserListViewModel
+            var userList = Viewers.Select(u => new UserListViewModel
             {
                 Id = u.Id,
                 FirstName = u.FirstName,
@@ -36,25 +36,25 @@ namespace MovieCatalogue.Controllers
             if (id == null)
                 return NotFound();
 
-            var user = await _userService.GetByIdAsync(id.Value);
+            var user = await _Viewerservice.GetByIdAsync(id.Value);
 
             if (user == null)
                 return NotFound();
 
-            var allMovies = await _userService.GetAllMoviesAsync();
+            var allMovies = await _Viewerservice.GetAllMoviesAsync();
 
             var model = new UserDetailsViewModel
             {
                 Id = user.Id,
                 FirstName = user.FirstName,
                 LastName = user.LastName,
-                Reviews = user.UserReviews?.Select(r => new UserReview
+                Reviews = user.UserReviews?.Select(r => new ViewerReview
                 {
-                    UserId = r.UserId,
+                    ViewerId = r.ViewerId,
                     MovieId = r.MovieId,
                     Rating = r.Rating,
                     Movie = r.Movie
-                }).ToList() ?? new List<UserReview>(),
+                }).ToList() ?? new List<ViewerReview>(),
                 AllMovies = allMovies
             };
 
@@ -63,23 +63,23 @@ namespace MovieCatalogue.Controllers
 
         public IActionResult Create()
         {
-            return View(new UserCreateViewModel());
+            return View(new ViewerCreateViewModel());
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(UserCreateViewModel model)
+        public async Task<IActionResult> Create(ViewerCreateViewModel model)
         {
             if (!ModelState.IsValid)
                 return View(model);
 
-            var user = new User
+            var user = new Viewer
             {
                 FirstName = model.FirstName,
                 LastName = model.LastName
             };
 
-            await _userService.CreateAsync(user);
+            await _Viewerservice.CreateAsync(user);
 
             return RedirectToAction(nameof(Index));
         }
@@ -89,7 +89,7 @@ namespace MovieCatalogue.Controllers
             if (id == null)
                 return NotFound();
 
-            var user = await _userService.GetByIdAsync(id.Value);
+            var user = await _Viewerservice.GetByIdAsync(id.Value);
 
             if (user == null)
                 return NotFound();
@@ -115,7 +115,7 @@ namespace MovieCatalogue.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            var user = await _userService.GetByIdAsync(id);
+            var user = await _Viewerservice.GetByIdAsync(id);
 
             if (user == null)
                 return NotFound();
@@ -123,7 +123,7 @@ namespace MovieCatalogue.Controllers
             user.FirstName = model.FirstName;
             user.LastName = model.LastName;
 
-            await _userService.UpdateAsync(user);
+            await _Viewerservice.UpdateAsync(user);
 
             return RedirectToAction(nameof(Index));
         }
@@ -133,7 +133,7 @@ namespace MovieCatalogue.Controllers
             if (id == null)
                 return NotFound();
 
-            var user = await _userService.GetByIdAsync(id.Value);
+            var user = await _Viewerservice.GetByIdAsync(id.Value);
 
             if (user == null)
                 return NotFound();
@@ -153,7 +153,7 @@ namespace MovieCatalogue.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var canDelete = await _userService.DeleteAsync(id);
+            var canDelete = await _Viewerservice.DeleteAsync(id);
 
             if (!canDelete)
             {

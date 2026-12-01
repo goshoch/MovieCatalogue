@@ -2,6 +2,7 @@ using MovieCatalog.Data;
 using MovieCatalog.Data.Entities;
 using MovieCatalogue.Core.Interfaces;
 using MovieCatalogue.Core.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 
@@ -14,11 +15,14 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddIdentity<User, IdentityRole<Guid>>()
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders();
+
 // Register business services as Scoped
 builder.Services.AddScoped<IMovieService, MovieService>();
 builder.Services.AddScoped<IDirectorService, DirectorService>();
-builder.Services.AddScoped<IUserService, UserService>();
-builder.Services.AddScoped<IUserReviewService, UserReviewService>();
+builder.Services.AddScoped<IUserReviewService, ViewerReviewService>();
 
 var app = builder.Build();
 
@@ -65,14 +69,14 @@ using (var scope = app.Services.CreateScope())
             context.SaveChanges();
         }
     }
-    if (!context.UserReviews.Any())
+    if (!context.ViewerReviews.Any())
     {
         var reviewsJson = File.ReadAllText("reviews.json");
-        var reviews = JsonSerializer.Deserialize<List<UserReview>>(reviewsJson);
+        var reviews = JsonSerializer.Deserialize<List<ViewerReview>>(reviewsJson);
 
         if (reviews != null)
         {
-            context.UserReviews.AddRange(reviews);
+            context.ViewerReviews.AddRange(reviews);
             context.SaveChanges();
         }
     }
@@ -89,6 +93,8 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

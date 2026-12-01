@@ -1,4 +1,4 @@
-@model MovieCatalogue.ViewModels.UserDetailsViewModel
+@model MovieCatalogue.ViewModels.ViewerDetailsViewModel
 
 <h2>User Details</h2>
 
@@ -52,7 +52,7 @@
                     <td>
                         <a asp-controller="Reviews"
                            asp-action="Edit"
-                           asp-route-userId="@review.UserId"
+                           asp-route-viewerId="@review.ViewerId"
                            asp-route-movieId="@review.MovieId"
                            class="btn btn-primary btn-sm">
                             Edit
@@ -60,7 +60,7 @@
 
                         <a asp-controller="Reviews"
                            asp-action="Delete"
-                           asp-route-userId="@review.UserId"
+                           asp-route-viewerId="@review.ViewerId"
                            asp-route-movieId="@review.MovieId"
                            class="btn btn-danger btn-sm">
                             Delete
@@ -123,7 +123,7 @@ else
                     {
                         <a asp-controller="Reviews"
                            asp-action="Create"
-                           asp-route-userId="@Model.Id"
+                           asp-route-viewerId="@Model.Id"
                            asp-route-movieId="@movie.Id"
                            class="btn btn-success btn-sm">
                             Write Review

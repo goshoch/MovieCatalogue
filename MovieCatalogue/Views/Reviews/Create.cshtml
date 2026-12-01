@@ -5,7 +5,7 @@
 <form asp-action="Create" method="post">
     @Html.AntiForgeryToken()
 
-    <input type="hidden" asp-for="UserId" />
+    <input type="hidden" asp-for="viewerId" />
     <input type="hidden" asp-for="MovieId" />
 
     <div asp-validation-summary="ModelOnly"
@@ -26,9 +26,9 @@
         Submit Review
     </button>
 
-    <a asp-controller="Users"
+    <a asp-controller="Viewers"
        asp-action="Details"
-       asp-route-id="@Model.UserId"
+       asp-route-id="@Model.viewerId"
        class="btn btn-secondary">
         Cancel
     </a>

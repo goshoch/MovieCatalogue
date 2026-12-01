@@ -23,7 +23,7 @@ namespace MovieCatalog.Data.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "Users",
+                table: "Viewers",
                 columns: new[] { "Id", "FirstName", "LastName" },
                 values: new object[,]
                 {
@@ -42,7 +42,7 @@ namespace MovieCatalog.Data.Migrations
 
             migrationBuilder.InsertData(
                 table: "UserReviews",
-                columns: new[] { "MovieId", "UserId", "Rating" },
+                columns: new[] { "MovieId", "viewerId", "Rating" },
                 values: new object[,]
                 {
                     { 1, 1, 9.0 },
@@ -55,12 +55,12 @@ namespace MovieCatalog.Data.Migrations
         {
             migrationBuilder.DeleteData(
                 table: "UserReviews",
-                keyColumns: new[] { "MovieId", "UserId" },
+                keyColumns: new[] { "MovieId", "viewerId" },
                 keyValues: new object[] { 1, 1 });
 
             migrationBuilder.DeleteData(
                 table: "UserReviews",
-                keyColumns: new[] { "MovieId", "UserId" },
+                keyColumns: new[] { "MovieId", "viewerId" },
                 keyValues: new object[] { 2, 2 });
 
             migrationBuilder.DeleteData(
@@ -74,12 +74,12 @@ namespace MovieCatalog.Data.Migrations
                 keyValue: 2);
 
             migrationBuilder.DeleteData(
-                table: "Users",
+                table: "Viewers",
                 keyColumn: "Id",
                 keyValue: 1);
 
             migrationBuilder.DeleteData(
-                table: "Users",
+                table: "Viewers",
                 keyColumn: "Id",
                 keyValue: 2);
 

@@ -15,22 +15,22 @@ namespace MovieCatalogue.Controllers
         }
 
         public async Task<IActionResult> Create(
-            int userId, int movieId)
+            int viewerId, int movieId)
         {
-            var userExists = await _reviewService.UserExistsAsync(userId);
+            var userExists = await _reviewService.UserExistsAsync(viewerId);
             var movieExists = await _reviewService.MovieExistsAsync(movieId);
 
             if (!userExists || !movieExists)
                 return NotFound();
 
-            var exists = await _reviewService.ReviewExistsAsync(userId, movieId);
+            var exists = await _reviewService.ReviewExistsAsync(viewerId, movieId);
 
             if (exists)
                 return Conflict();
 
             return View("Create", new ReviewInputViewModel
             {
-                UserId = userId,
+                viewerId = viewerId,
                 MovieId = movieId,
                 Rating = 1
             });
@@ -44,20 +44,20 @@ namespace MovieCatalogue.Controllers
             if (!ModelState.IsValid)
                 return View("Create", model);
 
-            var userExists = await _reviewService.UserExistsAsync(model.UserId);
+            var userExists = await _reviewService.UserExistsAsync(model.viewerId);
             var movieExists = await _reviewService.MovieExistsAsync(model.MovieId);
 
             if (!userExists || !movieExists)
                 return NotFound();
 
-            var exists = await _reviewService.ReviewExistsAsync(model.UserId, model.MovieId);
+            var exists = await _reviewService.ReviewExistsAsync(model.viewerId, model.MovieId);
 
             if (exists)
                 return Conflict();
 
-            var review = new UserReview
+            var review = new ViewerReview
             {
-                UserId = model.UserId,
+                ViewerId = model.viewerId,
                 MovieId = model.MovieId,
                 Rating = model.Rating
             };
@@ -65,21 +65,21 @@ namespace MovieCatalogue.Controllers
             await _reviewService.CreateAsync(review);
 
             return RedirectToAction(
-                "Details", "Users",
-                new { id = model.UserId });
+                "Details", "Viewers",
+                new { id = model.viewerId });
         }
 
         public async Task<IActionResult> Edit(
-            int userId, int movieId)
+            int viewerId, int movieId)
         {
-            var review = await _reviewService.GetReviewAsync(userId, movieId);
+            var review = await _reviewService.GetReviewAsync(viewerId, movieId);
 
             if (review == null)
                 return NotFound();
 
             var model = new ReviewInputViewModel
             {
-                UserId = review.UserId,
+                viewerId = review.ViewerId,
                 MovieId = review.MovieId,
                 Rating = review.Rating
             };
@@ -95,22 +95,22 @@ namespace MovieCatalogue.Controllers
             if (!ModelState.IsValid)
                 return View("Edit", model);
 
-            var review = await _reviewService.GetReviewAsync(model.UserId, model.MovieId);
+            var review = await _reviewService.GetReviewAsync(model.viewerId, model.MovieId);
 
             if (review == null)
                 return NotFound();
 
-            await _reviewService.UpdateRatingAsync(model.UserId, model.MovieId, model.Rating);
+            await _reviewService.UpdateRatingAsync(model.viewerId, model.MovieId, model.Rating);
 
             return RedirectToAction(
-                "Details", "Users",
-                new { id = review.UserId });
+                "Details", "Viewers",
+                new { id = review.ViewerId });
         }
 
         public async Task<IActionResult> Delete(
-            int userId, int movieId)
+            int viewerId, int movieId)
         {
-            var review = await _reviewService.GetReviewAsync(userId, movieId);
+            var review = await _reviewService.GetReviewAsync(viewerId, movieId);
 
             if (review == null)
                 return NotFound();
@@ -121,18 +121,18 @@ namespace MovieCatalogue.Controllers
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(
-            int userId, int movieId)
+            int viewerId, int movieId)
         {
-            var review = await _reviewService.GetReviewAsync(userId, movieId);
+            var review = await _reviewService.GetReviewAsync(viewerId, movieId);
 
             if (review == null)
                 return NotFound();
 
-            await _reviewService.DeleteAsync(userId, movieId);
+            await _reviewService.DeleteAsync(viewerId, movieId);
 
             return RedirectToAction(
-                "Details", "Users",
-                new { id = userId });
+                "Details", "Viewers",
+                new { id = viewerId });
         }
     }
 }

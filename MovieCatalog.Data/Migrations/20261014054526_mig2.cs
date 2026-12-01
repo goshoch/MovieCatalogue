@@ -35,7 +35,7 @@ namespace MovieCatalog.Data.Migrations
                 oldNullable: true);
 
             migrationBuilder.CreateTable(
-                name: "Users",
+                name: "Viewers",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -45,20 +45,20 @@ namespace MovieCatalog.Data.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Users", x => x.Id);
+                    table.PrimaryKey("PK_Viewers", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
                 name: "UserReviews",
                 columns: table => new
                 {
-                    UserId = table.Column<int>(type: "int", nullable: false),
+                    viewerId = table.Column<int>(type: "int", nullable: false),
                     MovieId = table.Column<int>(type: "int", nullable: false),
                     Rating = table.Column<double>(type: "float", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_UserReviews", x => new { x.UserId, x.MovieId });
+                    table.PrimaryKey("PK_UserReviews", x => new { x.viewerId, x.MovieId });
                     table.ForeignKey(
                         name: "FK_UserReviews_Movies_MovieId",
                         column: x => x.MovieId,
@@ -66,9 +66,9 @@ namespace MovieCatalog.Data.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_UserReviews_Users_UserId",
-                        column: x => x.UserId,
-                        principalTable: "Users",
+                        name: "FK_UserReviews_Viewers_viewerId",
+                        column: x => x.viewerId,
+                        principalTable: "Viewers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -86,7 +86,7 @@ namespace MovieCatalog.Data.Migrations
                 name: "UserReviews");
 
             migrationBuilder.DropTable(
-                name: "Users");
+                name: "Viewers");
 
             migrationBuilder.AlterColumn<string>(
                 name: "Description",

@@ -1,5 +1,5 @@
 
-@model MovieCatalog.Data.Entities.UserReview
+@model MovieCatalog.Data.Entities.ViewerReview
 
 <h2>Delete Review</h2>
 
@@ -13,8 +13,8 @@
 <form asp-action="Delete" method="post">
     @Html.AntiForgeryToken()
 
-    <input type="hidden" name="userId"
-           value="@Model.UserId" />
+    <input type="hidden" name="viewerId"
+           value="@Model.ViewerId" />
     <input type="hidden" name="movieId"
            value="@Model.MovieId" />
 
@@ -22,9 +22,9 @@
         Delete Review
     </button>
 
-    <a asp-controller="Users"
+    <a asp-controller="Viewers"
        asp-action="Details"
-       asp-route-id="@Model.UserId"
+       asp-route-id="@Model.ViewerId"
        class="btn btn-secondary">
         Cancel
     </a>

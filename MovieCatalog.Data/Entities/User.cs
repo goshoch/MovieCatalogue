@@ -1,22 +1,30 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Identity;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace MovieCatalog.Data.Entities
 {
-    public class User
+    public class User : IdentityUser<Guid>
     {
-        [Key]
-        public int Id { get; set; }
         [Required]
         [StringLength(30)]
-        public string FirstName { get; set; }
+        public string FirstName { get; set; } = string.Empty;
+
         [Required]
         [StringLength(30)]
-        public string LastName { get; set; }
-        public ICollection<UserReview> UserReviews { get; set; }
+        public string LastName { get; set; } = string.Empty;
+
+        [ForeignKey("Director")]
+        public int? DirectorId { get; set; }
+        public Director? Director { get; set; }
+
+        [ForeignKey("Viewer")]
+        public int? ViewerId { get; set; }
+        public Viewer? Viewer { get; set; }
     }
 }

@@ -4,7 +4,7 @@ namespace MovieCatalogue.ViewModels
 {
     public class ReviewInputViewModel
     {
-        public int UserId { get; set; }
+        public int viewerId { get; set; }
 
         public int MovieId { get; set; }
 

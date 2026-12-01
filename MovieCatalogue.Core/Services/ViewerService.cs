@@ -8,18 +8,18 @@ using System.Threading.Tasks;
 
 namespace MovieCatalogue.Core.Services
 {
-    public class UserService : IUserService
+    public class ViewerService : IViewerservice
     {
         private readonly ApplicationDbContext _context;
 
-        public UserService(ApplicationDbContext context)
+        public ViewerService(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        public async Task<List<User>> GetAllAsync(string? search = null)
+        public async Task<List<Viewer>> GetAllAsync(string? search = null)
         {
-            var query = _context.Users.Include(u => u.UserReviews).AsQueryable();
+            var query = _context.Viewers.Include(u => u.UserReviews).AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(search))
             {
@@ -31,8 +31,8 @@ namespace MovieCatalogue.Core.Services
             return await query.OrderBy(u => u.LastName).ThenBy(u => u.FirstName).ToListAsync();
         }
 
-        public async Task<User?> GetByIdAsync(int id) =>
-            await _context.Users
+        public async Task<Viewer?> GetByIdAsync(int id) =>
+            await _context.Viewers
                 .Include(u => u.UserReviews)
                 .ThenInclude(ur => ur.Movie)
                 .FirstOrDefaultAsync(u => u.Id == id);
@@ -40,25 +40,25 @@ namespace MovieCatalogue.Core.Services
         public async Task<List<Movie>> GetAllMoviesAsync() =>
             await _context.Movies.OrderBy(m => m.Title).ToListAsync();
 
-        public async Task CreateAsync(User user)
+        public async Task CreateAsync(Viewer user)
         {
-            _context.Users.Add(user);
+            _context.Viewers.Add(user);
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateAsync(User user)
+        public async Task UpdateAsync(Viewer user)
         {
-            _context.Users.Update(user);
+            _context.Viewers.Update(user);
             await _context.SaveChangesAsync();
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            var user = await _context.Users.Include(u => u.UserReviews).FirstOrDefaultAsync(u => u.Id == id);
+            var user = await _context.Viewers.Include(u => u.UserReviews).FirstOrDefaultAsync(u => u.Id == id);
             if (user == null) return false;
             if (user.UserReviews.Any()) return false;
 
-            _context.Users.Remove(user);
+            _context.Viewers.Remove(user);
             await _context.SaveChangesAsync();
             return true;
         }

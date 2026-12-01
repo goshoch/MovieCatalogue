@@ -22,6 +22,137 @@ namespace MovieCatalog.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("AspNetRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<System.Guid>", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
+                });
+
             modelBuilder.Entity("MovieCatalog.Data.Entities.Director", b =>
                 {
                     b.Property<int>("Id")
@@ -73,6 +204,15 @@ namespace MovieCatalog.Data.Migrations
                             BirthDate = new DateTime(1939, 4, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FirstName = "Francis Ford",
                             LastName = "Coppola",
+                            Nationality = "American"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Biography = "Martin Charles Scorsese is an American film director, producer, screenwriter, and actor. He is widely regarded as one of the most significant and influential filmmakers in cinematic history.",
+                            BirthDate = new DateTime(1942, 11, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FirstName = "Martin",
+                            LastName = "Scorsese",
                             Nationality = "American"
                         });
                 });
@@ -146,10 +286,112 @@ namespace MovieCatalog.Data.Migrations
                             Rating = 9.1999999999999993,
                             ReleaseYear = 1972,
                             Title = "The Godfather"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "A lonely taxi driver in New York City becomes increasingly disturbed by the crime and decay around him.",
+                            DirectorId = 3,
+                            Duration = 114,
+                            Genre = "Crime",
+                            Language = "English",
+                            Rating = 8.1999999999999993,
+                            ReleaseYear = 1976,
+                            Title = "Taxi Driver"
                         });
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("DirectorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<int?>("ViewerId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DirectorId")
+                        .IsUnique()
+                        .HasFilter("[DirectorId] IS NOT NULL");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.HasIndex("ViewerId")
+                        .IsUnique()
+                        .HasFilter("[ViewerId] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("MovieCatalog.Data.Entities.Viewer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -169,26 +411,12 @@ namespace MovieCatalog.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            FirstName = "John",
-                            LastName = "Doe"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            FirstName = "Jane",
-                            LastName = "Doe"
-                        });
+                    b.ToTable("Viewers");
                 });
 
-            modelBuilder.Entity("MovieCatalog.Data.Entities.UserReview", b =>
+            modelBuilder.Entity("MovieCatalog.Data.Entities.ViewerReview", b =>
                 {
-                    b.Property<int>("UserId")
+                    b.Property<int>("ViewerId")
                         .HasColumnType("int");
 
                     b.Property<int>("MovieId")
@@ -197,25 +425,82 @@ namespace MovieCatalog.Data.Migrations
                     b.Property<double>("Rating")
                         .HasColumnType("float");
 
-                    b.HasKey("UserId", "MovieId");
+                    b.HasKey("ViewerId", "MovieId");
 
                     b.HasIndex("MovieId");
 
-                    b.ToTable("UserReviews");
+                    b.ToTable("ViewerReviews");
 
                     b.HasData(
                         new
                         {
-                            UserId = 1,
+                            ViewerId = 1,
                             MovieId = 1,
                             Rating = 9.0
                         },
                         new
                         {
-                            UserId = 2,
+                            ViewerId = 2,
                             MovieId = 2,
                             Rating = 10.0
+                        },
+                        new
+                        {
+                            ViewerId = 1,
+                            MovieId = 3,
+                            Rating = 10.0
                         });
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
+                {
+                    b.HasOne("MovieCatalog.Data.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
+                {
+                    b.HasOne("MovieCatalog.Data.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<System.Guid>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MovieCatalog.Data.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
+                {
+                    b.HasOne("MovieCatalog.Data.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.Movie", b =>
@@ -229,23 +514,40 @@ namespace MovieCatalog.Data.Migrations
                     b.Navigation("Director");
                 });
 
-            modelBuilder.Entity("MovieCatalog.Data.Entities.UserReview", b =>
+            modelBuilder.Entity("MovieCatalog.Data.Entities.User", b =>
+                {
+                    b.HasOne("MovieCatalog.Data.Entities.Director", "Director")
+                        .WithOne()
+                        .HasForeignKey("MovieCatalog.Data.Entities.User", "DirectorId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("MovieCatalog.Data.Entities.Viewer", "Viewer")
+                        .WithOne()
+                        .HasForeignKey("MovieCatalog.Data.Entities.User", "ViewerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Director");
+
+                    b.Navigation("Viewer");
+                });
+
+            modelBuilder.Entity("MovieCatalog.Data.Entities.ViewerReview", b =>
                 {
                     b.HasOne("MovieCatalog.Data.Entities.Movie", "Movie")
-                        .WithMany("UserReviews")
+                        .WithMany("ViewerReviews")
                         .HasForeignKey("MovieId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MovieCatalog.Data.Entities.User", "User")
+                    b.HasOne("MovieCatalog.Data.Entities.Viewer", "Viewer")
                         .WithMany("UserReviews")
-                        .HasForeignKey("UserId")
+                        .HasForeignKey("ViewerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Movie");
 
-                    b.Navigation("User");
+                    b.Navigation("Viewer");
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.Director", b =>
@@ -255,10 +557,10 @@ namespace MovieCatalog.Data.Migrations
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.Movie", b =>
                 {
-                    b.Navigation("UserReviews");
+                    b.Navigation("ViewerReviews");
                 });
 
-            modelBuilder.Entity("MovieCatalog.Data.Entities.User", b =>
+            modelBuilder.Entity("MovieCatalog.Data.Entities.Viewer", b =>
                 {
                     b.Navigation("UserReviews");
                 });

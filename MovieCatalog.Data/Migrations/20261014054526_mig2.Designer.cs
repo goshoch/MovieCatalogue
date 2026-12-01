@@ -126,12 +126,12 @@ namespace MovieCatalog.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Viewers");
                 });
 
             modelBuilder.Entity("MovieCatalog.Data.Entities.UserReview", b =>
                 {
-                    b.Property<int>("UserId")
+                    b.Property<int>("viewerId")
                         .HasColumnType("int");
 
                     b.Property<int>("MovieId")
@@ -140,7 +140,7 @@ namespace MovieCatalog.Data.Migrations
                     b.Property<double>("Rating")
                         .HasColumnType("float");
 
-                    b.HasKey("UserId", "MovieId");
+                    b.HasKey("viewerId", "MovieId");
 
                     b.HasIndex("MovieId");
 
@@ -168,7 +168,7 @@ namespace MovieCatalog.Data.Migrations
 
                     b.HasOne("MovieCatalog.Data.Entities.User", "User")
                         .WithMany("UserReviews")
-                        .HasForeignKey("UserId")
+                        .HasForeignKey("viewerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

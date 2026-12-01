@@ -13,6 +13,11 @@ namespace MovieCatalog.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<Director> builder)
         {
+            builder.Property(d=>d.FirstName).IsRequired().HasMaxLength(30);
+            builder.Property(d=>d.LastName).IsRequired().HasMaxLength(30);
+            builder.Property(d => d.BirthDate).IsRequired();
+            builder.Property(d => d.Nationality).IsRequired();
+            builder.Property(d => d.Biography).HasMaxLength(500);
             builder.HasData(new Director
             {
                 Id = 1,
@@ -30,6 +35,15 @@ namespace MovieCatalog.Data.Configurations
                 BirthDate=new DateTime(1939, 4, 7),
                 Nationality = "American",
                 Biography = "Francis Ford Coppola is an American film director, producer, and screenwriter. He is best known for directing The Godfather trilogy and Apocalypse Now."
+            },
+            new Director
+            {
+                Id=3,
+        FirstName= "Martin",
+        LastName= "Scorsese",
+        BirthDate= new DateTime(1942,11,17),
+        Nationality= "American",
+        Biography= "Martin Charles Scorsese is an American film director, producer, screenwriter, and actor. He is widely regarded as one of the most significant and influential filmmakers in cinematic history."
             });
             
         }
