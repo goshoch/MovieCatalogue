@@ -27,16 +27,6 @@ namespace MovieCatalog.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<Movie>()
-                .HasOne(m => m.Director)
-                .WithMany(d => d.Movies)
-                .HasForeignKey(m => m.DirectorId)
-                .OnDelete(DeleteBehavior.Restrict);
-            modelBuilder.Entity<ViewerReview>().HasKey(x => new { x.ViewerId, x.MovieId });
-            modelBuilder.Entity<ViewerReview>().HasOne(x => x.Viewer).WithMany(x => x.UserReviews)
-                .HasForeignKey(x => x.ViewerId).OnDelete(DeleteBehavior.Cascade);
-            modelBuilder.Entity<ViewerReview>().HasOne(x => x.Movie).WithMany(x => x.ViewerReviews)
-                .HasForeignKey(x => x.MovieId).OnDelete(DeleteBehavior.Cascade);
             modelBuilder.ApplyConfiguration(new Configurations.DirectorConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.MovieConfiguration());
             modelBuilder.ApplyConfiguration(new Configurations.UserConfiguration());
